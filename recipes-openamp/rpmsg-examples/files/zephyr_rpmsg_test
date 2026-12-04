@@ -26,7 +26,7 @@ Usage: $0 [OPTIONS]
 Zephyr OpenAMP RPMsg Test - Tests RPMsg TTY communication
 
 NOTE: Zephyr firmware must be loaded before running this test:
-      dfx-mgr-client -load vek385-r5-0-zephyr-openamp-rpmsg-multi-srv
+      Run dfx-mgr-client -listPackage to find the Zephyr RPMsg multi-services package for your board.
 
 OPTIONS:
     -d <device>     RPMsg device path (default: $DEFAULT_DEVICE)
@@ -45,9 +45,10 @@ EXAMPLES:
     $0 -s "Custom Message"
 
 COMPLETE WORKFLOW:
-    dfx-mgr-client -load vek385-r5-0-zephyr-openamp-rpmsg-multi-srv
+    firmware_name="PACKAGE_NAME"  # Replace with the package name from -listPackage
+    dfx-mgr-client -loadByName "\$firmware_name"
     $0
-    dfx-mgr-client -remove
+    dfx-mgr-client -unloadByName "\$firmware_name"
 
 EOF
 }
@@ -108,7 +109,7 @@ done
 
 if [ $DEVICE_FOUND -eq 0 ]; then
     echo "ERROR: $RPMSG_DEV not found after ${TIMEOUT}s"
-    echo "Make sure firmware is loaded: dfx-mgr-client -load <firmware-name>"
+    echo "Run dfx-mgr-client -listPackage to find your firmware, then load it with dfx-mgr-client -loadByName <package-name>."
     echo ""
     echo "Result: FAILED"
     exit 1
