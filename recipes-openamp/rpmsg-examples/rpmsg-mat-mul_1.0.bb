@@ -1,6 +1,6 @@
 SUMMARY = "RPMsg examples: Matrix Multiplication demo"
 
-include rpmsg-example.inc
+require rpmsg-example.inc
 
 S = "${UNPACKDIR}/${BP}/examples/linux/rpmsg-mat-mul"
 

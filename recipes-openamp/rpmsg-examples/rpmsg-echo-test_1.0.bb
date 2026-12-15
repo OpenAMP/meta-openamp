@@ -1,6 +1,6 @@
 SUMMARY = "RPMsg examples: echo test demo"
 
-include rpmsg-example.inc
+require rpmsg-example.inc
 
 S = "${UNPACKDIR}/${BP}/examples/linux/rpmsg-echo-test"
 

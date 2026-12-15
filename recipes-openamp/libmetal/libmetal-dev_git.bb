@@ -5,4 +5,4 @@ LIC_FILES_CHKSUM ?= "file://LICENSE.md;md5=f4d5df0f12dcea1b1a0124219c0dbab4"
 PV = "${SRCBRANCH}+git"
 DEFAULT_PREFERENCE = "-1"
 
-include libmetal.inc
+require libmetal.inc
