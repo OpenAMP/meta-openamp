@@ -13,7 +13,7 @@ REPO ?= "git://github.com/OpenAMP/libmetal.git;protocol=https"
 BRANCH ?= "main"
 
 # Sources, by default allow for the use of SRCREV pointing to orphaned tags/commits
-BRANCHARG = "${@['nobranch=1', 'branch=${BRANCH}'][d.getVar('BRANCH', True) != '']}"
+BRANCHARG = "${@['nobranch=1', 'branch=${BRANCH}'][d.getVar('BRANCH') != '']}"
 
 # force scarthgap to use a wrynose like "git" dir
 SRC_URI = "${REPO};${BRANCHARG};destsuffix=${BP}"
