@@ -1,5 +1,5 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}:"
-SRC_URI:append = " file://openamp-kmeta;type=kmeta;name=openamp-kmeta;destsuffix=openamp-kmeta"
+SRC_URI:append = "${@' file://openamp-kmeta;type=kmeta;name=openamp-kmeta;destsuffix=openamp-kmeta' if bb.data.inherits_class('kernel-yocto', d) else ''}"
 
 KERNEL_FEATURES:append = "${@bb.utils.contains('DISTRO_FEATURES', 'openamp', ' cfg/openamp.scc', '', d)}"
 
