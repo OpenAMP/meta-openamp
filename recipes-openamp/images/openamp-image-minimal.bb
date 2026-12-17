@@ -1,6 +1,5 @@
 DESCRIPTION = "A minimal OpenAMP image"
 
-INITRD_IMAGE = "core-image-minimal-initramfs"
 LICENSE = "MIT"
 
 inherit core-image

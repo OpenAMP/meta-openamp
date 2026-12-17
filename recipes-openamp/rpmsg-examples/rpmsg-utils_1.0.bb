@@ -1,6 +1,6 @@
 SUMMARY = "RPMsg utilities: utilities for /dev/rpmsg*"
 
-include rpmsg-example.inc
+require rpmsg-example.inc
 
 S = "${UNPACKDIR}/${BP}/examples/linux/rpmsg-utils"
 

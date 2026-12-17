@@ -1,6 +1,6 @@
 SUMMARY = "RPMsg examples: proxy file system demo"
 
-include rpmsg-example.inc
+require rpmsg-example.inc
 
 S = "${UNPACKDIR}/${BP}/examples/linux/rpmsg-proxy-app"
 
